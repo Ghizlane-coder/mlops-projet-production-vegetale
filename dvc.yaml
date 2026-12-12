@@ -1,0 +1,36 @@
+stages:
+  preparer:
+    cmd: python src/preparer.py
+    deps:
+      - data/production.csv
+      - src/preparer.py
+    params:
+      - preparation.test_size
+      - preparation.random_state
+      - preparation.part_baisse
+    outs:
+      - data/prepare/train.csv
+      - data/prepare/test.csv
+      - data/prepare/seuil.json
+  entrainer:
+    cmd: python src/entrainer.py
+    deps:
+      - data/prepare/train.csv
+      - src/entrainer.py
+    params:
+      - entrainement.n_estimators
+      - entrainement.max_depth
+      - entrainement.random_state
+    outs:
+      - models/model.pkl
+  evaluer:
+    cmd: python src/evaluer.py
+    deps:
+      - data/prepare/test.csv
+      - models/model.pkl
+      - src/evaluer.py
+    outs:
+      - reports/confusion.png
+    metrics:
+      - reports/metrics.json:
+          cache: false
