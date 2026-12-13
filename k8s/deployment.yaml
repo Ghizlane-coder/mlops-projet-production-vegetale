@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: production-api
+spec:
+  replicas: 2                      # nombre de copies souhaitees
+  selector:
+    matchLabels:
+      app: production-api          # les pods geres : ceux qui portent cette etiquette
+  template:                        # modele de chaque pod
+    metadata:
+      labels:
+        app: production-api
+    spec:
+      containers:
+        - name: api
+          image: production-api:1.0        # l'image construite avec docker build
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          lifecycle:
+            preStop:                       # avant l'arret : 5 s pour finir les requetes
+              exec:
+                command: ["sleep", "5"]
+          readinessProbe:                  # pas de trafic tant que /health ne repond pas
+            httpGet:
+              path: /health
+              port: 8000
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
