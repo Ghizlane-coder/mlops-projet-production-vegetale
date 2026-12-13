@@ -1,0 +1,8 @@
+.venv
+data
+donnees
+reports
+mlartifacts
+mlflow.db
+__pycache__
+.git

@@ -9,3 +9,7 @@ openpyxl
 dvc
 flaml[automl] 
 prefect
+shap
+lime
+fastapi 
+uvicorn 
