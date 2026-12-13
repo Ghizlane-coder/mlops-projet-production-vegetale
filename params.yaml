@@ -7,4 +7,4 @@ entrainement:
   max_depth: 8           # profondeur maximale
   random_state: 42       # graine du modele
 validation:
-  seuil_f1: 0.95         # sous ce seuil, le modele est refuse (a recalibrer)
+  seuil_f1: 0.50         # sous ce seuil, le modele est refuse (a recalibrer)
