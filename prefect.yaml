@@ -1,0 +1,44 @@
+---
+# Welcome to your prefect.yaml file! You can use this file for
+# storing and managing configuration for deploying your flows.
+# We recommend committing this file to source control along
+# with your flow code.
+
+# Generic metadata about this project
+name: mlops-projet-production-vegetale
+prefect-version: 3.9.8
+
+# build section allows you to manage and build docker images
+build: null
+
+# push section allows you to manage if and how this project
+# is uploaded to remote locations
+push: null
+
+# pull section allows you to provide instructions for cloning
+# this project in remote locations
+pull:
+- prefect.deployments.steps.git_clone:
+    repository: https://github.com/Ghizlane-coder/mlops-projet-production-vegetale.git
+    branch: main
+    access_token: '{{ prefect.blocks.secret.deployment-hebdomadaire-pool-reentrainement-production-repo-token
+      }}'
+
+# the deployments section allows you to provide configuration
+# for deploying flows
+deployments:
+- name: hebdomadaire-pool
+  version: null
+  tags: []
+  concurrency_limit: null
+  description: null
+  entrypoint: flow_mlops.py:reentrainement
+  parameters: {}
+  work_pool:
+    name: pool-tp
+    work_queue_name: null
+    job_variables: {}
+  schedules:
+  - cron: 0 6 * * 1
+    timezone: Africa/Casablanca
+    day_or: true
