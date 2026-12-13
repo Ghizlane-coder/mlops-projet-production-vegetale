@@ -7,3 +7,5 @@ pyyaml
 matplotlib
 openpyxl
 dvc
+flaml[automl] 
+prefect
